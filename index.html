@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STM Part B — Detailed Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf8f3;
+    --cream: #f0ead8;
+    --accent: #c0392b;
+    --accent2: #1a5276;
+    --accent3: #117a65;
+    --gold: #b7860b;
+    --muted: #5d6475;
+    --border: #d4c9b0;
+    --code-bg: #1e2030;
+    --code-text: #c8d3f5;
+    --unit-colors: #c0392b, #1a5276, #117a65, #6c3483, #b7860b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border: 2px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 60px;
+    width: 180px; height: 180px;
+    border: 1px solid rgba(192,57,43,0.3);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 15px;
+    color: rgba(250,248,243,0.65);
+    max-width: 520px;
+    font-style: italic;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 28px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-meta span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: rgba(250,248,243,0.5);
+    letter-spacing: 1px;
+  }
+  .hero-meta strong {
+    color: var(--paper);
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  /* ---- NAV ---- */
+  .toc {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .toc-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 8px;
+  }
+  .toc a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: all 0.15s;
+    background: var(--paper);
+  }
+  .toc a:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* ---- LAYOUT ---- */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 32px 80px; }
+
+  /* ---- UNIT HEADER ---- */
+  .unit-header {
+    margin: 56px 0 0;
+    padding: 28px 32px;
+    border-left: 5px solid var(--accent);
+    background: linear-gradient(135deg, rgba(192,57,43,0.05) 0%, transparent 60%);
+    position: relative;
+  }
+  .unit-header.u2 { border-color: var(--accent2); background: linear-gradient(135deg, rgba(26,82,118,0.05) 0%, transparent 60%); }
+  .unit-header.u3 { border-color: var(--accent3); background: linear-gradient(135deg, rgba(17,122,101,0.05) 0%, transparent 60%); }
+  .unit-header.u4 { border-color: #6c3483; background: linear-gradient(135deg, rgba(108,52,131,0.05) 0%, transparent 60%); }
+  .unit-header.u5 { border-color: var(--gold); background: linear-gradient(135deg, rgba(183,134,11,0.05) 0%, transparent 60%); }
+  .unit-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .unit-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ---- QUESTION BLOCK ---- */
+  .question-block {
+    margin: 32px 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .question-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .q-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    background: var(--accent);
+    color: white;
+    padding: 3px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .q-num.alt { background: #555; }
+  .question-header h3 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 15px;
+    flex: 1;
+  }
+  .toggle-icon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    color: rgba(255,255,255,0.5);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .question-header.open .toggle-icon { transform: rotate(45deg); }
+
+  .question-body {
+    padding: 28px 28px;
+    display: none;
+    background: var(--paper);
+    border-top: 1px solid var(--border);
+  }
+  .question-body.open { display: block; }
+
+  /* ---- CONTENT ELEMENTS ---- */
+  .question-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    margin: 24px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .question-body h4:first-child { margin-top: 0; }
+  .question-body h4.u2-h { color: var(--accent2); }
+  .question-body h4.u3-h { color: var(--accent3); }
+  .question-body h4.u4-h { color: #6c3483; }
+  .question-body h4.u5-h { color: var(--gold); }
+
+  .question-body h5 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 20px 0 8px;
+  }
+
+  .question-body p {
+    margin-bottom: 14px;
+    color: #2c2c3a;
+  }
+
+  .question-body ul, .question-body ol {
+    padding-left: 22px;
+    margin-bottom: 14px;
+  }
+  .question-body li {
+    margin-bottom: 7px;
+    color: #2c2c3a;
+  }
+  .question-body li strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ---- KEY TERM BOX ---- */
+  .keyterm {
+    display: inline-block;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 7px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent2);
+  }
+
+  /* ---- HIGHLIGHT BOX ---- */
+  .highlight-box {
+    background: var(--cream);
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    margin: 18px 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .highlight-box.blue { border-color: var(--accent2); }
+  .highlight-box.green { border-color: var(--accent3); }
+  .highlight-box.purple { border-color: #6c3483; }
+  .highlight-box.gold { border-color: var(--gold); }
+  .highlight-box p { margin: 0; font-style: italic; font-size: 15px; }
+  .highlight-box strong { font-style: normal; }
+
+  /* ---- CODE BLOCK ---- */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 18px 22px;
+    border-radius: 5px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  .kw { color: #ff9e64; }
+  .cm { color: #636d83; font-style: italic; }
+  .str { color: #9ece6a; }
+  .num { color: #ff9e64; }
+  .fn { color: #7dcfff; }
+  .var { color: #c8d3f5; }
+  .bad { color: #f7768e; text-decoration: underline; }
+  .good { color: #9ece6a; }
+
+  /* ---- TABLE ---- */
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  .styled-table th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .styled-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .styled-table tr:nth-child(even) td { background: var(--cream); }
+  .styled-table tr:hover td { background: rgba(192,57,43,0.05); }
+
+  /* ---- DIAGRAM AREA ---- */
+  .diagram-wrap {
+    margin: 20px 0;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .diagram-wrap svg { display: block; width: 100%; }
+  .diagram-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 16px;
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  /* ---- FORMULA ---- */
+  .formula {
+    font-family: 'IBM Plex Mono', monospace;
+    background: var(--ink);
+    color: #ff9e64;
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    margin: 6px 0;
+    letter-spacing: 1px;
+  }
+
+  /* ---- STEP LIST ---- */
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps li {
+    counter-increment: step;
+    padding: 12px 12px 12px 52px;
+    position: relative;
+    margin-bottom: 10px;
+    background: var(--cream);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--accent);
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* ---- ANOMALY CARD ---- */
+  .anomaly-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .anomaly-card {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .anomaly-card-header {
+    padding: 10px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .anomaly-card-header .badge {
+    background: var(--accent);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  .anomaly-card-body { padding: 12px 16px; font-size: 14px; }
+  .anomaly-card-body p { margin-bottom: 8px; }
+
+  /* ---- OR DIVIDER ---- */
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0 12px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+  .or-divider::before, .or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ---- PRINT HINT ---- */
+  .print-hint {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    z-index: 100;
+    border: none;
+    letter-spacing: 1px;
+  }
+  .print-hint:hover { background: var(--accent); }
+
+  @media print {
+    .question-body { display: block !important; }
+    .print-hint { display: none; }
+    .toc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-tag">Software Testing Methodologies · 23CS6D05 · BR23</span>
+  <h1>Part B — Complete<br>Detailed Study Guide</h1>
+  <p>All 10 questions explained in depth with examples, code, diagrams, and step-by-step walkthroughs.</p>
+  <div class="hero-meta">
+    <div><span>Total Marks</span><strong>50M</strong></div>
+    <div><span>Questions</span><strong>5 Units × 2 Options</strong></div>
+    <div><span>Per Question</span><strong>5 Marks · 5–7 min answer</strong></div>
+    <div><span>Exam</span><strong>April 2026</strong></div>
+  </div>
+</div>
+
+<nav class="toc">
+  <span class="toc-label">Jump to</span>
+  <a href="#unit1">Unit I — Black Box</a>
+  <a href="#unit2">Unit II — Data Flow</a>
+  <a href="#unit3">Unit III — Domains</a>
+  <a href="#unit4">Unit IV — Logic / KV</a>
+  <a href="#unit5">Unit V — Graphs</a>
+</nav>
+
+<div class="container">
+
+<!-- ====================== UNIT I ====================== -->
+<div id="unit1" class="unit-header">
+  <div class="unit-num">Unit I</div>
+  <h2>Testing Fundamentals, Black Box &amp; Path Testing</h2>
+</div>
+
+<!-- Q2a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">2(a)</span>
+    <h3>Taxonomy of Bugs — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box">
+      <p><strong>Core idea:</strong> Taxonomy = classification system for defects. Different bugs need different testing strategies. Knowing <em>where</em> bugs come from helps you test more intelligently.</p>
+    </div>
+
+    <h4>What is a Bug Taxonomy?</h4>
+    <p>A bug taxonomy organizes software defects into a logical hierarchy by their <strong>origin, nature, and behavior</strong>. Boris Beizer's taxonomy is the most widely referenced in Software Testing Methodologies.</p>
+
+    <h4>Category 1 — Requirement Bugs</h4>
+    <p>The <em>specification itself</em> is wrong. Software does exactly what was asked — but what was asked was wrong.</p>
+    <ul>
+      <li><strong>Missing requirements</strong>: A feature scenario was never specified</li>
+      <li><strong>Ambiguous requirements</strong>: "Fast response" — what does fast mean?</li>
+      <li><strong>Contradictory requirements</strong>: Two requirements conflict with each other</li>
+      <li><strong>Changed requirements</strong>: Software built for old spec, requirement changed late</li>
+    </ul>
+    <div class="highlight-box">
+      <p>Example: System required to support 100 concurrent users but specification never defined the response time threshold. Any implemented value is "correct" per spec but may be wrong for users.</p>
+    </div>
+
+    <h4>Category 2 — Design Bugs</h4>
+    <p>Requirements are correct but the <em>architecture or algorithm</em> chosen to satisfy them is flawed.</p>
+    <ul>
+      <li><strong>Wrong data structure</strong>: Using a linear list when a hash table is needed for O(1) lookup</li>
+      <li><strong>Interface design bugs</strong>: Two modules disagree on data format</li>
+      <li><strong>Logic design bugs</strong>: Incorrect algorithm (e.g., sorting algorithm that fails on duplicate keys)</li>
+      <li><strong>Timing/concurrency</strong>: Race conditions in concurrent design</li>
+    </ul>
+
+    <h4>Category 3 — Coding / Implementation Bugs</h4>
+    <p>Design is correct but <em>translation to code</em> introduces errors. These are the most common bugs in practice.</p>
+    <ul>
+      <li><strong>Initialization bugs</strong>: Variable used before assignment — <span class="keyterm">int sum; sum += x;</span> (sum is garbage)</li>
+      <li><strong>Control flow bugs</strong>: Wrong condition (<span class="keyterm">&lt;</span> instead of <span class="keyterm">&lt;=</span>), missing break in switch</li>
+      <li><strong>Arithmetic bugs</strong>: Integer overflow, off-by-one, division by zero</li>
+      <li><strong>Interface bugs</strong>: Wrong number/type of parameters passed to function</li>
+      <li><strong>Data handling bugs</strong>: Array out of bounds, null pointer dereference</li>
+    </ul>
+    <pre><span class="cm">// Off-by-one bug — common coding error</span>
+<span class="kw">for</span>(<span class="kw">int</span> i = <span class="num">0</span>; i <span class="bad">&lt;=</span> n; i++)   <span class="cm">// BUG: should be i &lt; n</span>
+    arr[i] = <span class="num">0</span>;               <span class="cm">// writes to arr[n] → out of bounds!</span></pre>
+
+    <h4>Category 4 — Integration / Interface Bugs</h4>
+    <p>Individual modules work correctly in isolation but <em>fail when combined</em>.</p>
+    <ul>
+      <li>Module A outputs data in format X; Module B expects format Y</li>
+      <li>Timing mismatches between asynchronous modules</li>
+      <li>Global variable misuse across modules</li>
+    </ul>
+
+    <h4>Category 5 — System / Environment Bugs</h4>
+    <p>Software is correct but fails due to environmental factors.</p>
+    <ul>
+      <li>Hardware differences (32-bit vs 64-bit integer sizes)</li>
+      <li>OS-specific behavior (path separators, file locks)</li>
+      <li>Memory limitations, clock issues</li>
+    </ul>
+
+    <h4>Category 6 — Testing Bugs</h4>
+    <p>Errors <em>in the test cases themselves</em> — wrong expected output, missing test scenarios, incorrect test environment setup.</p>
+
+    <h4>Summary Table</h4>
+    <table class="styled-table">
+      <tr><th>Category</th><th>Origin</th><th>Who catches it</th></tr>
+      <tr><td>Requirement</td><td>Wrong specification</td><td>Requirements review, UAT</td></tr>
+      <tr><td>Design</td><td>Wrong architecture/algorithm</td><td>Design review, integration testing</td></tr>
+      <tr><td>Coding</td><td>Wrong implementation</td><td>Unit testing, code review</td></tr>
+      <tr><td>Integration</td><td>Module interaction</td><td>Integration testing</td></tr>
+      <tr><td>System/Env</td><td>Environment mismatch</td><td>System testing, deployment testing</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q2b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">2(b)</span>
+    <h3>Boundary Value Analysis &amp; Equivalence Class Testing — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box">
+      <p><strong>Core idea:</strong> We can't test every possible input. We group inputs (Equivalence Partitioning) and test at the dangerous edges (BVA). Together they cover most bugs with minimum test cases.</p>
+    </div>
+
+    <h4>Equivalence Class Testing (ECT)</h4>
+    <p>The principle: if testing one value in a class reveals a bug, <em>any other value in the same class</em> would also reveal it. So test only one representative per class.</p>
+
+    <h5>How to identify equivalence classes</h5>
+    <ol class="steps">
+      <li>Examine the input specification for ranges, sets, and conditions</li>
+      <li>For each range: create one valid class (inside range) and two invalid classes (below range, above range)</li>
+      <li>For each set of values: one valid class (value in set), one invalid (value not in set)</li>
+      <li>For boolean: one valid (true), one invalid (false)</li>
+    </ol>
+
+    <h5>Worked Example — Login System</h5>
+    <p>Username: 6–12 alphanumeric characters. Password: 8–20 characters.</p>
+    <table class="styled-table">
+      <tr><th>Input</th><th>Valid Classes</th><th>Invalid Classes</th></tr>
+      <tr><td>Username length</td><td>6–12 chars (e.g., "user01")</td><td>&lt;6 chars ("ab"), &gt;12 chars ("verylongusername123")</td></tr>
+      <tr><td>Username type</td><td>Alphanumeric only</td><td>Contains special chars ("user@#!")</td></tr>
+      <tr><td>Password length</td><td>8–20 chars</td><td>&lt;8 chars ("pass"), &gt;20 chars (21+ chars)</td></tr>
+    </table>
+    <p>Total test cases needed: <strong>1 valid + 5 invalid = 6</strong> instead of testing thousands of combinations.</p>
+
+    <h4>Boundary Value Analysis (BVA)</h4>
+    <p>Experience shows that bugs cluster at <em>the edges</em> of valid ranges. A programmer who wrote <span class="keyterm">if age &lt; 18</span> instead of <span class="keyterm">if age &lt;= 17</span> will only fail at age = 18, not at age = 25.</p>
+
+    <h5>BVA Test Points for range [min, max]</h5>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 840 140" xmlns="http://www.w3.org/2000/svg">
+        <!-- axis -->
+        <line x1="40" y1="80" x2="800" y2="80" stroke="#1a1a2e" stroke-width="1.5"/>
+        <polygon points="800,76 810,80 800,84" fill="#1a1a2e"/>
+        <!-- range fill -->
+        <rect x="230" y="55" width="380" height="50" fill="rgba(17,122,101,0.12)" stroke="#117a65" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="420" y="95" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#117a65">VALID RANGE</text>
+        <!-- test points -->
+        <!-- min-1 -->
+        <circle cx="180" cy="80" r="8" fill="#c0392b"/>
+        <text x="180" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">min−1</text>
+        <text x="180" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#5d6475">17</text>
+        <!-- min -->
+        <circle cx="230" cy="80" r="8" fill="#117a65"/>
+        <text x="230" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">min</text>
+        <text x="230" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#5d6475">18</text>
+        <!-- min+1 -->
+        <circle cx="290" cy="80" r="8" fill="#117a65"/>
+        <text x="290" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">min+1</text>
+        <text x="290" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#5d6475">19</text>
+        <!-- nominal -->
+        <circle cx="420" cy="80" r="8" fill="#1a5276"/>
+        <text x="420" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#1a5276">nominal</text>
+        <text x="420" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#5d6475">35</text>
+        <!-- max-1 -->
+        <circle cx="550" cy="80" r="8" fill="#117a65"/>
+        <text x="550" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">max−1</text>
+        <text x="550" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#5d6475">59</text>
+        <!-- max -->
+        <circle cx="610" cy="80" r="8" fill="#117a65"/>
+        <text x="610" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">max</text>
+        <text x="610" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#5d6475">60</text>
+        <!-- max+1 -->
+        <circle cx="670" cy="80" r="8" fill="#c0392b"/>
+        <text x="670" y="50" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">max+1</text>
+        <text x="670" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="8" fill="#5d6475">61</text>
+        <!-- legend -->
+        <circle cx="60" cy="125" r="6" fill="#117a65"/>
+        <text x="72" y="129" font-family="IBM Plex Mono" font-size="9" fill="#117a65">Valid boundary</text>
+        <circle cx="200" cy="125" r="6" fill="#c0392b"/>
+        <text x="212" y="129" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">Invalid (should be rejected)</text>
+      </svg>
+      <div class="diagram-label">BVA test points for age range [18, 60] — 7 test values total</div>
+    </div>
+
+    <h5>Combination — ECT + BVA</h5>
+    <p>In practice, both techniques are used together: ECT reduces the number of equivalence classes, and BVA ensures boundary edges of each class are thoroughly tested. Together they form a powerful black-box test design strategy.</p>
+
+    <table class="styled-table">
+      <tr><th>Technique</th><th>Focus</th><th>Detects</th></tr>
+      <tr><td>ECT</td><td>Interior of ranges</td><td>Wrong classification, missing validation</td></tr>
+      <tr><td>BVA</td><td>Edges of ranges</td><td>Off-by-one, wrong operator (&lt; vs ≤)</td></tr>
+      <tr><td>Robustness BVA</td><td>Beyond boundaries</td><td>Missing error handling</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="or-divider">— OR —</div>
+
+<!-- Q3a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">3(a)</span>
+    <h3>Path Testing Criteria — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box">
+      <p><strong>Core idea:</strong> White-box testing — we look <em>inside</em> the code and choose test inputs that force execution through specific paths in the Control Flow Graph (CFG).</p>
+    </div>
+
+    <h4>Control Flow Graph (CFG)</h4>
+    <p>A CFG represents a program as a directed graph where:</p>
+    <ul>
+      <li><strong>Nodes</strong> = statements or basic blocks (sequences of statements with no branching)</li>
+      <li><strong>Edges</strong> = control flow between nodes (sequential execution or branch outcomes)</li>
+      <li><strong>Decision nodes</strong> = nodes with 2+ outgoing edges (if, while, for, switch)</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Code left side -->
+        <rect x="30" y="40" width="200" height="270" rx="6" fill="#1e2030"/>
+        <text x="50" y="70" font-family="IBM Plex Mono" font-size="11" fill="#ff9e64">int</text>
+        <text x="80" y="70" font-family="IBM Plex Mono" font-size="11" fill="#7dcfff">compute</text>
+        <text x="161" y="70" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5">(int x) {</text>
+        <text x="50" y="94" font-family="IBM Plex Mono" font-size="11" fill="#ff9e64">int</text>
+        <text x="80" y="94" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5"> y = 0;</text>
+        <text x="50" y="118" font-family="IBM Plex Mono" font-size="11" fill="#ff9e64">if</text>
+        <text x="72" y="118" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5">(x &gt; 5) {</text>
+        <text x="68" y="142" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5"> y = x * 2;</text>
+        <text x="50" y="166" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5">} </text>
+        <text x="68" y="166" font-family="IBM Plex Mono" font-size="11" fill="#ff9e64">else</text>
+        <text x="104" y="166" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5"> {</text>
+        <text x="68" y="190" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5"> y = x + 1;</text>
+        <text x="50" y="214" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5">}</text>
+        <text x="50" y="238" font-family="IBM Plex Mono" font-size="11" fill="#ff9e64">return</text>
+        <text x="96" y="238" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5"> y;</text>
+        <text x="50" y="262" font-family="IBM Plex Mono" font-size="11" fill="#c8d3f5">}</text>
+        <!-- Labels -->
+        <text x="130" y="330" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">SOURCE CODE</text>
+
+        <!-- CFG nodes -->
+        <!-- N1: y=0 -->
+        <rect x="295" y="40" width="110" height="38" rx="6" fill="#1a5276"/>
+        <text x="350" y="64" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="white">N1: y = 0</text>
+        <!-- N2: if x>5 -->
+        <rect x="280" y="110" width="140" height="38" rx="6" fill="#b7860b"/>
+        <text x="350" y="133" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="white">N2: if (x &gt; 5)?</text>
+        <!-- N3: y=x*2 -->
+        <rect x="185" y="195" width="115" height="38" rx="6" fill="#117a65"/>
+        <text x="242" y="219" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="white">N3: y = x*2</text>
+        <!-- N4: y=x+1 -->
+        <rect x="455" y="195" width="115" height="38" rx="6" fill="#6c3483"/>
+        <text x="512" y="219" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="white">N4: y = x+1</text>
+        <!-- N5: return y -->
+        <rect x="295" y="280" width="110" height="38" rx="6" fill="#1a1a2e" stroke="#c8d3f5" stroke-width="0.5"/>
+        <text x="350" y="304" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="white">N5: return y</text>
+        <!-- Edges -->
+        <line x1="350" y1="78" x2="350" y2="108" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+        <path d="M310 148 L242 193" fill="none" stroke="#117a65" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="255" y="173" font-family="IBM Plex Mono" font-size="9" fill="#117a65">TRUE</text>
+        <path d="M390 148 L512 193" fill="none" stroke="#6c3483" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="462" y="173" font-family="IBM Plex Mono" font-size="9" fill="#6c3483">FALSE</text>
+        <path d="M242 233 L310 278" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+        <path d="M512 233 L390 278" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+        <!-- Metrics -->
+        <text x="350" y="340" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">E=5, N=5 → V(G) = 5−5+2 = 2 independent paths</text>
+      </svg>
+      <div class="diagram-label">Program source → Control Flow Graph mapping</div>
+    </div>
+
+    <h4>Path Testing Criteria (Weakest → Strongest)</h4>
+    <table class="styled-table">
+      <tr><th>Criterion</th><th>What must be covered</th><th>Test cases needed</th></tr>
+      <tr><td><strong>Statement Coverage (C0)</strong></td><td>Every statement executed at least once</td><td>Fewest — weakest guarantee</td></tr>
+      <tr><td><strong>Branch Coverage (C1)</strong></td><td>Every edge (branch outcome) traversed</td><td>More than C0</td></tr>
+      <tr><td><strong>Condition Coverage</strong></td><td>Each individual condition true AND false</td><td>Similar to C1 but more thorough</td></tr>
+      <tr><td><strong>Basis Path Testing</strong></td><td>All V(G) linearly independent paths</td><td>Exactly V(G) test cases</td></tr>
+      <tr><td><strong>All-Paths Coverage</strong></td><td>Every distinct path from entry to exit</td><td>Can be infinite with loops</td></tr>
+    </table>
+
+    <h4>McCabe's Basis Path Testing (Most Important)</h4>
+    <p><strong>Step 1:</strong> Draw the CFG.<br>
+    <strong>Step 2:</strong> Compute V(G) = E − N + 2 (or count decision nodes + 1).<br>
+    <strong>Step 3:</strong> Identify a baseline path (simplest path through program).<br>
+    <strong>Step 4:</strong> Flip one decision at a time to create V(G) independent paths.<br>
+    <strong>Step 5:</strong> Design test case for each path.</p>
+
+    <div class="highlight-box blue">
+      <p><strong>Key exam formula:</strong> V(G) = E − N + 2P, where P = number of connected components (usually 1). Also equals: number of predicate nodes + 1.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q3b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">3(b)</span>
+    <h3>Heuristic Procedures for Sensitizing a Path — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box">
+      <p><strong>Core idea:</strong> Path sensitization = finding actual input values that make a program execute along a specific, pre-chosen path. It's not always easy — heuristics are needed.</p>
+    </div>
+
+    <h4>The Problem</h4>
+    <p>Given a chosen path P through a program, we need input values x such that when the program runs with input x, it follows exactly path P. This requires every predicate (condition) along the path to evaluate to the required true/false value.</p>
+
+    <h4>Path Condition System</h4>
+    <p>For each decision node along the path, extract the constraint the input must satisfy:</p>
+    <pre><span class="cm">// Path: Start → A → B(True) → D → End</span>
+<span class="kw">int</span> func(<span class="kw">int</span> x, <span class="kw">int</span> y) {
+  <span class="kw">int</span> z = x + y;         <span class="cm">// Node A</span>
+  <span class="kw">if</span>(z &gt; 10)           <span class="cm">// Node B: need z &gt; 10 → x+y &gt; 10</span>
+    <span class="kw">return</span> z * 2;      <span class="cm">// Node D (True branch)</span>
+  <span class="kw">return</span> z;
+}
+<span class="cm">// Constraint: x + y &gt; 10 → e.g., x=6, y=5 (sum=11) sensitizes this path</span></pre>
+
+    <h4>Heuristic 1 — Linear Constraint Solving</h4>
+    <p>For predicates involving linear arithmetic (ax + by ≤ c), collect all constraints from the path and solve the linear inequality system. Any solution is a valid sensitizing input.</p>
+    <div class="highlight-box green">
+      <p>Example: Need x+y &gt; 10 AND x &lt; 8. Solution: x=7, y=4 (sum=11&gt;10 ✓, x=7&lt;8 ✓).</p>
+    </div>
+
+    <h4>Heuristic 2 — Symbolic Execution</h4>
+    <p>Execute the program with <em>symbolic variables</em> instead of concrete values. Track the value of each variable as a symbolic expression:</p>
+    <pre><span class="cm">// Symbolic execution of path A → B(True) → D</span>
+z = x + y           <span class="cm">// z is symbolic: {x+y}</span>
+<span class="kw">if</span>(z &gt; 10):         <span class="cm">// path condition: x+y &gt; 10</span>
+  <span class="kw">return</span> z * 2      <span class="cm">// result is symbolic: {2(x+y)}</span>
+<span class="cm">// Solve: x+y &gt; 10 → pick x=6, y=5</span></pre>
+
+    <h4>Heuristic 3 — Weakest Precondition (Backward Analysis)</h4>
+    <p>Work <em>backwards</em> from the path exit to compute what input must be true at the entry:</p>
+    <ol class="steps">
+      <li>Start with the final condition (e.g., return value = 22)</li>
+      <li>At each statement, compute what must hold before it: if <span class="keyterm">y = x*2</span> and we need y=22, then x must be 11</li>
+      <li>Continue backwards through all statements to the entry</li>
+      <li>The entry condition is the required input</li>
+    </ol>
+
+    <h4>Heuristic 4 — Iterative Relaxation</h4>
+    <p>Start with any input. Run the program. If it doesn't follow the desired path, identify which predicate was wrong and adjust the input to flip that predicate. Repeat until the correct path is taken.</p>
+
+    <h4>Infeasible Paths</h4>
+    <p>Some paths can <em>never</em> be sensitized because their predicates are contradictory:</p>
+    <pre><span class="kw">if</span>(x &gt; 10):
+  <span class="kw">if</span>(x &lt; 5):      <span class="cm">// path requiring both x&gt;10 AND x&lt;5 is INFEASIBLE</span>
+    doSomething()
+    </pre>
+    <div class="highlight-box">
+      <p><strong>Important:</strong> Infeasible paths must be <em>identified and excluded</em> from test requirements. Attempting to sensitize them wastes time. Their detection is itself a valuable testing activity (they may indicate dead code or specification contradictions).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== UNIT II ====================== -->
+<div id="unit2" class="unit-header u2">
+  <div class="unit-num">Unit II</div>
+  <h2>Data Flow Testing, Slicing &amp; Debugging</h2>
+</div>
+
+<!-- Q4a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">4(a)</span>
+    <h3>Data Flow Anomalies in a Flowgraph — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box blue">
+      <p><strong>Core idea:</strong> Track what happens to each variable along every execution path. When a variable is used/defined/killed in the wrong sequence, that's an anomaly — a likely bug.</p>
+    </div>
+
+    <h4>Variable Event Types</h4>
+    <table class="styled-table">
+      <tr><th>Symbol</th><th>Event</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><strong>d</strong></td><td>define</td><td>Variable is assigned a value</td><td>x = 5;</td></tr>
+      <tr><td><strong>u</strong></td><td>use</td><td>Variable's value is read</td><td>y = x + 1;</td></tr>
+      <tr><td><strong>k</strong></td><td>kill</td><td>Variable goes out of scope or is unset</td><td>End of function scope</td></tr>
+    </table>
+
+    <h4>The Four Anomaly Types</h4>
+    <div class="anomaly-grid">
+      <div class="anomaly-card">
+        <div class="anomaly-card-header" style="background:#fff0f0; border-bottom:1px solid #fcc">
+          <span class="badge">dd</span> Define-Define Anomaly
+        </div>
+        <div class="anomaly-card-body">
+          <p><strong>Pattern:</strong> A variable is defined twice without any use in between. The first assignment is completely wasted.</p>
+          <pre style="font-size:11px">x = 5;   <span class="bad">// d(x) — WASTED</span>
+x = 10;  <span class="cm">// d(x) again</span>
+print(x); <span class="cm">// u(x) — uses 10, never 5</span></pre>
+          <p><strong>Indicates:</strong> Dead assignment, logic error, copy-paste mistake</p>
+        </div>
+      </div>
+      <div class="anomaly-card">
+        <div class="anomaly-card-header" style="background:#fff0f0; border-bottom:1px solid #fcc">
+          <span class="badge" style="background:#c0392b">ur</span> Use-without-Define
+        </div>
+        <div class="anomaly-card-body">
+          <p><strong>Pattern:</strong> A variable is read before it has ever been assigned. Reads garbage memory.</p>
+          <pre style="font-size:11px"><span class="bad">print(x);</span> <span class="cm">// u(x) — x undefined!</span>
+x = 5;    <span class="cm">// d(x) — too late</span></pre>
+          <p><strong>Indicates:</strong> Most dangerous — runtime crash or wrong result. Uninitialized variable.</p>
+        </div>
+      </div>
+      <div class="anomaly-card">
+        <div class="anomaly-card-header" style="background:#f0f4ff; border-bottom:1px solid #bcd">
+          <span class="badge" style="background:#1a5276">du</span> Define-Kill (Dead Def)
+        </div>
+        <div class="anomaly-card-body">
+          <p><strong>Pattern:</strong> Variable is assigned and then goes out of scope without being used. The assignment is dead code.</p>
+          <pre style="font-size:11px">void func() {
+  x = compute(); <span class="cm">// d(x)</span>
+  <span class="bad">}</span> <span class="cm">// k(x) — x never used!</span></pre>
+          <p><strong>Indicates:</strong> Wasted computation, probably a missing use (forgot to return or use the value)</p>
+        </div>
+      </div>
+      <div class="anomaly-card">
+        <div class="anomaly-card-header" style="background:#f0f4ff; border-bottom:1px solid #bcd">
+          <span class="badge" style="background:#6c3483">ku</span> Kill-Use Anomaly
+        </div>
+        <div class="anomaly-card-body">
+          <p><strong>Pattern:</strong> Variable is killed (freed/out-of-scope) and then used afterward.</p>
+          <pre style="font-size:11px">free(ptr);     <span class="cm">// k(ptr)</span>
+<span class="bad">*ptr = value;</span> <span class="cm">// u(ptr) — USE AFTER FREE!</span></pre>
+          <p><strong>Indicates:</strong> Critical security/stability bug. Dangling pointer, use-after-free.</p>
+        </div>
+      </div>
+    </div>
+
+    <h4>Annotating the Flowgraph</h4>
+    <p>Each node/edge in the CFG is annotated with the variable events that occur. Paths are scanned for anomaly patterns:</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Good path -->
+        <text x="180" y="26" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#117a65">VALID: d → u → d → u</text>
+        <rect x="60" y="40" width="90" height="36" rx="6" fill="#E1F5EE" stroke="#117a65" stroke-width="1"/>
+        <text x="105" y="63" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#085041">x = 5</text>
+        <text x="105" y="90" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">d(x)</text>
+        <line x1="150" y1="58" x2="178" y2="58" stroke="#117a65" stroke-width="1" marker-end="url(#arr2)"/>
+        <rect x="180" y="40" width="90" height="36" rx="6" fill="#E1F5EE" stroke="#117a65" stroke-width="1"/>
+        <text x="225" y="63" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#085041">y = x+1</text>
+        <text x="225" y="90" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">u(x), d(y)</text>
+        <line x1="270" y1="58" x2="298" y2="58" stroke="#117a65" stroke-width="1" marker-end="url(#arr2)"/>
+        <rect x="300" y="40" width="100" height="36" rx="6" fill="#E1F5EE" stroke="#117a65" stroke-width="1"/>
+        <text x="350" y="63" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#085041">print(y)</text>
+        <text x="350" y="90" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">u(y) ✓</text>
+
+        <!-- Bad path - dd anomaly -->
+        <text x="180" y="140" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#c0392b">ANOMALY: d → d (dd anomaly for x)</text>
+        <rect x="60" y="155" width="90" height="36" rx="6" fill="#fff0f0" stroke="#c0392b" stroke-width="1"/>
+        <text x="105" y="178" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#7b241c">x = 5</text>
+        <text x="105" y="204" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">d(x)</text>
+        <line x1="150" y1="173" x2="178" y2="173" stroke="#c0392b" stroke-width="1" marker-end="url(#arr2)"/>
+        <rect x="180" y="155" width="90" height="36" rx="6" fill="#fff0f0" stroke="#c0392b" stroke-width="2"/>
+        <text x="225" y="178" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#7b241c">x = 10</text>
+        <text x="225" y="204" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">d(x) ← BUG!</text>
+        <line x1="270" y1="173" x2="298" y2="173" stroke="#888" stroke-width="1" marker-end="url(#arr2)"/>
+        <rect x="300" y="155" width="100" height="36" rx="6" fill="#E1F5EE" stroke="#117a65" stroke-width="1"/>
+        <text x="350" y="178" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#085041">print(x)</text>
+        <text x="350" y="204" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">u(x)</text>
+
+        <text x="500" y="176" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">First x=5 is</text>
+        <text x="500" y="190" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">NEVER used.</text>
+        <text x="500" y="204" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">Wasted assign!</text>
+      </svg>
+      <div class="diagram-label">Valid d→u sequence vs dd anomaly</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q4b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">4(b)</span>
+    <h3>Strategies of Dataflow Testing — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box blue">
+      <p><strong>Core idea:</strong> A def-use pair (definition of variable x at node m, use at node n) represents a potential execution path to test. Strategies define how many such pairs must be covered.</p>
+    </div>
+
+    <h4>Key Definitions</h4>
+    <ul>
+      <li><strong>Definition (def)</strong>: Statement where a variable is assigned a value</li>
+      <li><strong>c-use (computational use)</strong>: Variable used in an expression — e.g., <span class="keyterm">y = x + 1</span></li>
+      <li><strong>p-use (predicate use)</strong>: Variable used in a condition — e.g., <span class="keyterm">if(x &gt; 5)</span></li>
+      <li><strong>def-use pair</strong>: A definition at node m and a use at node n with a definition-clear path between them (no re-definition of the variable between m and n)</li>
+    </ul>
+
+    <h4>The Five Strategies (Weakest → Strongest)</h4>
+
+    <h5>Strategy 1 — All-Defs</h5>
+    <p>For each variable, for each definition, cover at least one path from that definition to <em>some</em> use.</p>
+    <div class="highlight-box">
+      <p>Minimum requirement. If a definition exists, at least prove it can reach some use. Misses many bugs.</p>
+    </div>
+
+    <h5>Strategy 2 — All-C-Uses / Some-P-Uses</h5>
+    <p>Cover all <em>computational uses</em> of each variable. For definitions with no c-use, cover at least one p-use.</p>
+
+    <h5>Strategy 3 — All-P-Uses / Some-C-Uses</h5>
+    <p>Cover all <em>predicate uses</em> (more important — these control branching). For definitions with no p-use, cover a c-use.</p>
+
+    <h5>Strategy 4 — All-Uses</h5>
+    <p>For every def-use pair (every definition and every reachable use), cover at least one path.</p>
+    <div class="highlight-box blue">
+      <p>This is the most commonly required strategy in practice. Covers both p-uses and c-uses for every definition.</p>
+    </div>
+
+    <h5>Strategy 5 — All-DU-Paths</h5>
+    <p>Cover every simple path (no repeated nodes) from every definition to every reachable use. Strongest — subsumes all other strategies. Most expensive.</p>
+
+    <table class="styled-table">
+      <tr><th>Strategy</th><th>Requirement</th><th>Cost</th><th>Bug Detection Power</th></tr>
+      <tr><td>All-Defs</td><td>Each def → some use</td><td>Lowest</td><td>Weak</td></tr>
+      <tr><td>All-C-Uses</td><td>Each def → all c-uses</td><td>Low-Medium</td><td>Medium</td></tr>
+      <tr><td>All-P-Uses</td><td>Each def → all p-uses</td><td>Medium</td><td>Medium-High</td></tr>
+      <tr><td>All-Uses</td><td>Each def → all uses</td><td>Medium-High</td><td>High</td></tr>
+      <tr><td>All-DU-Paths</td><td>All paths def→use</td><td>Highest</td><td>Strongest</td></tr>
+    </table>
+
+    <div class="highlight-box">
+      <p><strong>Subsumption hierarchy:</strong> All-DU-Paths ⊃ All-Uses ⊃ All-P-Uses ⊃ All-Defs. Higher strategy automatically satisfies lower ones.</p>
+    </div>
+  </div>
+</div>
+
+<div class="or-divider">— OR —</div>
+
+<!-- Q5a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">5(a)</span>
+    <h3>Program Slicing &amp; Dicing — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box blue">
+      <p><strong>Core idea:</strong> A slice is the minimal set of statements that influence (or are influenced by) a particular variable at a particular point. Dicing narrows it further to isolate exactly what caused a difference between two behaviors.</p>
+    </div>
+
+    <h4>Program Slicing</h4>
+    <p>Formally: Given program P, variable v, and program point n, the <em>backward slice</em> S(v, n) is all statements in P that could affect the value of v at point n.</p>
+
+    <pre><span class="kw">int</span> main() {
+  <span class="kw">int</span> x = 3;        <span class="cm">// Line 1</span>
+  <span class="kw">int</span> y = 4;        <span class="cm">// Line 2</span>
+  <span class="kw">int</span> z = x + y;    <span class="cm">// Line 3</span>
+  <span class="kw">int</span> w = z * 2;    <span class="cm">// Line 4</span>
+  print(w);         <span class="cm">// Line 5</span>
+  print(y);         <span class="cm">// Line 6</span>
+}</pre>
+    <p><strong>Backward slice for w at Line 5:</strong> {Line 1, Line 2, Line 3, Line 4, Line 5} — all of them affect w.</p>
+    <p><strong>Backward slice for y at Line 6:</strong> {Line 2, Line 6} — only Line 2 defines y.</p>
+    <div class="highlight-box blue">
+      <p>Slicing dramatically reduces the code a debugger must examine. Instead of reading 1000 lines, the slice may be just 20 lines.</p>
+    </div>
+
+    <h4>Types of Slices</h4>
+    <table class="styled-table">
+      <tr><th>Type</th><th>Direction</th><th>Use</th></tr>
+      <tr><td>Backward static slice</td><td>Backwards from use</td><td>Debugging: what caused this value?</td></tr>
+      <tr><td>Forward static slice</td><td>Forwards from definition</td><td>Impact analysis: what does changing this affect?</td></tr>
+      <tr><td>Dynamic slice</td><td>For a specific execution</td><td>Debugging a specific bug instance (smaller than static)</td></tr>
+    </table>
+
+    <h4>Program Dicing</h4>
+    <p>A <strong>dice</strong> is the <em>set difference</em> of two slices:</p>
+    <div style="text-align:center; margin: 16px 0;">
+      <span class="formula">Dice(v1, n1, v2, n2) = Slice(v1, n1) − Slice(v2, n2)</span>
+    </div>
+    <div class="highlight-box blue">
+      <p><strong>Classic debugging use:</strong> If variable A has the correct value but variable B (computed nearby) has the wrong value, compute:<br>Dice = Slice(B, wrong point) − Slice(A, correct point)<br>The dice = the statements responsible <em>only</em> for B's wrong value. The bug is almost certainly in the dice.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q5b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">5(b)</span>
+    <h3>Relationship Between Dataflow and Debugging — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box blue">
+      <p><strong>Core idea:</strong> Dataflow testing and debugging both analyze how data moves through a program. Testing is preventive (uses dataflow to design tests before bugs appear); debugging is reactive (uses dataflow to trace actual bugs after they appear).</p>
+    </div>
+
+    <h4>How They Share the Same Foundation</h4>
+    <p>Both disciplines rely on the same underlying model: tracking the <em>define-use-kill</em> lifecycle of variables across program paths.</p>
+
+    <table class="styled-table">
+      <tr><th>Activity</th><th>Dataflow Testing</th><th>Debugging</th></tr>
+      <tr><td>Goal</td><td>Prevent bugs by covering all def-use pairs</td><td>Find and fix a specific bug</td></tr>
+      <tr><td>When?</td><td>Before software ships</td><td>After a failure is observed</td></tr>
+      <tr><td>Direction</td><td>Forward (design tests)</td><td>Backward (trace failure)</td></tr>
+      <tr><td>Technique</td><td>Def-use path coverage criteria</td><td>Backward slicing from failing point</td></tr>
+    </table>
+
+    <h4>Connection 1 — Anomaly Detection Predicts Bugs</h4>
+    <p>Dataflow anomalies (dd, ur, du, ku) found during testing directly correspond to the kinds of bugs debuggers spend hours tracing. A <span class="keyterm">ur</span> anomaly found in testing = an uninitialized variable crash avoided in production.</p>
+
+    <h4>Connection 2 — Def-Use Chains Guide Debugging</h4>
+    <p>When a variable has an incorrect value at runtime, the debugger follows the def-use chain backward: "which statement last defined this variable? And what defined the values used in that computation?" This is exactly the backward slice — the dataflow testing concept applied reactively.</p>
+
+    <h4>Connection 3 — Coverage Gaps Become Hard Bugs</h4>
+    <p>If All-Uses coverage was achieved during testing but All-DU-Paths was not, there exist def-use paths that were never tested. When a bug appears on such a path, it's harder to debug because:</p>
+    <ul>
+      <li>The path is triggered only by rare input combinations</li>
+      <li>The defect was invisible during testing</li>
+      <li>Reproducing it for debugging may be difficult</li>
+    </ul>
+
+    <h4>Connection 4 — Dynamic Analysis = Real-Time Dataflow</h4>
+    <p>Modern debuggers implement dataflow concepts directly:</p>
+    <ul>
+      <li><strong>Data watchpoints</strong>: Pause execution when variable X is written to (= trapping a 'd' event)</li>
+      <li><strong>Memory access tracing</strong>: Log every read/write (= recording the full d/u/k sequence)</li>
+      <li><strong>Taint analysis</strong>: Track "tainted" (user-controlled) data from source to sink (= forward dataflow analysis for security)</li>
+    </ul>
+
+    <div class="highlight-box blue">
+      <p><strong>Summary:</strong> Dataflow testing + debugging share the same model. Testing uses it prospectively to prove paths are safe; debugging uses it retrospectively to isolate which path caused failure.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== UNIT III ====================== -->
+<div id="unit3" class="unit-header u3">
+  <div class="unit-num">Unit III</div>
+  <h2>Domain Testing — Boundaries, Compatibility &amp; Bugs</h2>
+</div>
+
+<!-- Q6a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">6(a)</span>
+    <h3>Nice &amp; Ugly Domains and Contradictions — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box green">
+      <p><strong>Core idea:</strong> Domain testing divides the input space into regions (domains). Some domains are easy to test (nice), others are not (ugly). Contradictions arise when the domain definitions are logically inconsistent.</p>
+    </div>
+
+    <h4>Domain Testing Overview</h4>
+    <p>The input space is partitioned into domains by <em>boundary conditions</em> (inequalities or equalities). For a 2-variable program, domains are 2D regions in the x-y plane separated by lines.</p>
+
+    <h4>Nice Domains</h4>
+    <p>A domain is <strong>nice</strong> when it has the following properties:</p>
+    <ul>
+      <li><strong>Linear boundaries</strong>: All boundaries are straight lines / hyperplanes (ax + by ≤ c)</li>
+      <li><strong>Closed and consistent</strong>: Every point is unambiguously in one domain</li>
+      <li><strong>Convex</strong>: Any two points in the domain have the entire line segment between them also in the domain. No "bites" taken out of it.</li>
+      <li><strong>Non-degenerate</strong>: Boundaries have sufficient extent — not collapsed to a point</li>
+    </ul>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Nice domain (triangle - convex) -->
+        <text x="140" y="26" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#117a65">NICE DOMAIN (convex)</text>
+        <polygon points="60,190 220,190 140,50" fill="rgba(17,122,101,0.15)" stroke="#117a65" stroke-width="2"/>
+        <text x="140" y="130" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#0F6E56">Domain A</text>
+        <text x="140" y="147" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">Convex, linear</text>
+        <!-- Dashed line showing convexity -->
+        <line x1="90" y1="160" x2="190" y2="80" stroke="#117a65" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+        <text x="140" y="205" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">Any two interior points → segment stays inside</text>
+
+        <!-- Ugly domain (non-convex / L-shape) -->
+        <text x="450" y="26" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#c0392b">UGLY DOMAIN (non-convex)</text>
+        <polygon points="310,190 540,190 540,110 430,110 430,50 310,50" fill="rgba(192,57,43,0.12)" stroke="#c0392b" stroke-width="2"/>
+        <text x="380" y="130" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#7b241c">Domain B</text>
+        <text x="380" y="147" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">Non-convex (L-shape)</text>
+        <!-- Line that exits domain -->
+        <line x1="330" y1="60" x2="520" y2="180" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle cx="435" cy="120" r="5" fill="white" stroke="#c0392b" stroke-width="1.5"/>
+        <text x="465" y="100" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">Segment exits</text>
+        <text x="465" y="114" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">the domain!</text>
+        <text x="430" y="205" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">Interior segment leaves the domain — ugly!</text>
+      </svg>
+      <div class="diagram-label">Nice (convex) vs Ugly (non-convex) domains</div>
+    </div>
+
+    <h4>Ugly Domain Characteristics</h4>
+    <ul>
+      <li><strong>Non-linear boundaries</strong>: Circles, parabolas, curved boundaries — OFF-points require perpendicular perturbation</li>
+      <li><strong>Non-convex</strong>: L-shaped, U-shaped, or star-shaped domains</li>
+      <li><strong>Degenerate boundaries</strong>: A boundary that collapses to a single point (testing a point, not a region)</li>
+      <li><strong>Coincident boundaries</strong>: Two boundary conditions that are identical or parallel with no gap</li>
+    </ul>
+
+    <h4>Contradictions in Domain Specification</h4>
+    <table class="styled-table">
+      <tr><th>Contradiction Type</th><th>What Goes Wrong</th><th>Example</th></tr>
+      <tr><td>Closure Contradiction</td><td>Two adjacent domains both claim or both reject the shared boundary point</td><td>Domain A: x ≤ 5 (closed), Domain B: x ≥ 5 (closed) → x=5 in both!</td></tr>
+      <tr><td>Span Contradiction</td><td>The active range of a boundary doesn't match between domains</td><td>Domain A boundary active for y ∈ [0,10], Domain B says y ∈ [5,15] — mismatch at edges</td></tr>
+      <tr><td>Gap / Missing Boundary</td><td>Some region of input space belongs to no domain</td><td>Domain A: x&lt;5, Domain B: x&gt;6 → x=5.5 has no domain!</td></tr>
+      <tr><td>Overlapping Boundaries</td><td>Two domains claim the same interior region</td><td>Domain A: x&lt;10, Domain B: x&lt;15 — values 0–9 belong to both</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q6b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">6(b)</span>
+    <h3>Non-linear &amp; Complete Domain Boundaries — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box green">
+      <p><strong>Core idea:</strong> Non-linear boundaries (curves, circles) require special handling for test point selection. Complete boundaries ensure no input is left unclassified.</p>
+    </div>
+
+    <h4>Testing Linear Boundaries</h4>
+    <p>For boundary ax + by = c in 2D:</p>
+    <ul>
+      <li>Choose an ON-point directly on the boundary line</li>
+      <li>Choose an OFF-point by moving a small δ <em>horizontally or vertically</em> from the ON-point</li>
+    </ul>
+    <pre><span class="cm">// Boundary: x = 10</span>
+<span class="cm">// ON-point: x = 10 (exactly on boundary)</span>
+<span class="cm">// OFF-point: x = 11 (just outside) or x = 9 (just inside)</span></pre>
+
+    <h4>Testing Non-linear Boundaries</h4>
+    <p>For a circular boundary (x−h)² + (y−k)² = r²:</p>
+    <ol class="steps">
+      <li>Select an ON-point anywhere on the circle, e.g., (h+r, k) — the rightmost point</li>
+      <li>Compute the tangent line at that ON-point. For (h+r, k), the tangent is the vertical line x = h+r</li>
+      <li>The OFF-point must be moved <strong>perpendicular to the tangent</strong> — i.e., horizontally: (h+r+δ, k)</li>
+      <li>Moving along the tangent (vertically) would keep the point ON the boundary — useless</li>
+    </ol>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Circle -->
+        <circle cx="280" cy="120" r="85" fill="rgba(17,122,101,0.1)" stroke="#117a65" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="280" y="120" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#117a65">Domain A</text>
+        <text x="280" y="135" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">x²+y²≤r²</text>
+        <!-- Center -->
+        <circle cx="280" cy="120" r="3" fill="#117a65"/>
+        <text x="280" y="108" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">center (h,k)</text>
+        <!-- ON point (rightmost) -->
+        <circle cx="365" cy="120" r="8" fill="#b7860b" stroke="white" stroke-width="1.5"/>
+        <text x="365" y="148" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#b7860b">ON point</text>
+        <!-- Tangent line (vertical at ON point) -->
+        <line x1="365" y1="55" x2="365" y2="195" stroke="#b7860b" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="415" y="60" font-family="IBM Plex Mono" font-size="9" fill="#b7860b">Tangent line</text>
+        <text x="415" y="72" font-family="IBM Plex Mono" font-size="9" fill="#b7860b">(vertical here)</text>
+        <!-- Wrong OFF (along tangent - vertical) -->
+        <circle cx="365" cy="80" r="6" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="365" y1="112" x2="365" y2="87" stroke="#c0392b" stroke-width="1" marker-end="url(#arr3)" stroke-dasharray="3 2"/>
+        <text x="420" y="100" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">WRONG: moving along</text>
+        <text x="420" y="112" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">tangent stays on circle!</text>
+        <!-- Correct OFF (perpendicular) -->
+        <circle cx="400" cy="120" r="6" fill="none" stroke="#117a65" stroke-width="2"/>
+        <line x1="373" y1="120" x2="393" y2="120" stroke="#117a65" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <text x="408" y="140" font-family="IBM Plex Mono" font-size="9" fill="#117a65">CORRECT: perpendicular</text>
+        <text x="408" y="152" font-family="IBM Plex Mono" font-size="9" fill="#117a65">to tangent → truly outside</text>
+        <!-- IN point -->
+        <circle cx="260" cy="115" r="5" fill="#1a5276" stroke="white" stroke-width="1"/>
+        <text x="220" y="105" font-family="IBM Plex Mono" font-size="9" fill="#1a5276">IN point</text>
+      </svg>
+      <div class="diagram-label">Non-linear boundary: OFF point must be perpendicular to the tangent at the ON point</div>
+    </div>
+
+    <h4>Complete Domain Boundaries</h4>
+    <p>A complete boundary means every point on the domain's perimeter is covered by exactly one boundary condition — no gaps, no overlaps in the boundary specification itself.</p>
+
+    <h5>Completeness Requirements:</h5>
+    <ol>
+      <li>Boundary segments form a <strong>closed contour</strong> for bounded domains</li>
+      <li>All segment <strong>endpoints connect</strong> properly — no hanging edges</li>
+      <li>Every point is classified as being inside or outside the domain by the boundary conditions</li>
+      <li>For each segment, closure (open/closed) is specified consistently with the adjacent domain</li>
+    </ol>
+
+    <h5>Testing Strategy for Complete Boundaries:</h5>
+    <ul>
+      <li>For each boundary segment: 1 ON-point + 1 OFF-point (from each side)</li>
+      <li>For each boundary corner/endpoint: test the corner point itself</li>
+      <li>Verify the whole boundary forms a valid closed loop</li>
+    </ul>
+  </div>
+</div>
+
+<div class="or-divider">— OR —</div>
+
+<!-- Q7a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">7(a)</span>
+    <h3>Domain-Interface Testing — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box green">
+      <p><strong>Core idea:</strong> Domain-interface testing specifically targets the boundary points between domains — the places where an input transitions from one domain to another. Most domain bugs occur right at these interfaces.</p>
+    </div>
+
+    <h4>Types of Domain Boundary Bugs</h4>
+    <table class="styled-table">
+      <tr><th>Bug Type</th><th>Description</th><th>Detected by</th></tr>
+      <tr><td>Boundary shift bug</td><td>Boundary is correct shape but wrong position (shifted)</td><td>ON-point test fails</td></tr>
+      <tr><td>Closure bug</td><td>Boundary correct but ≤ implemented as &lt;, or vice versa</td><td>OFF-point test fails</td></tr>
+      <tr><td>Extra boundary bug</td><td>An unspecified predicate creates an extra sub-domain</td><td>IN-point test gives wrong path</td></tr>
+      <tr><td>Missing boundary bug</td><td>A required predicate is missing; two domains collapse into one</td><td>IN-point test gives correct for wrong reason</td></tr>
+    </table>
+
+    <h4>Test Point Selection Rules</h4>
+    <p>For a linear boundary in n variables, Beizer's rules require:</p>
+    <ul>
+      <li><strong>1 ON-point</strong>: Exactly on the boundary</li>
+      <li><strong>n OFF-points</strong>: One for each dimension, each perturbed by a tiny δ in that dimension from the ON-point</li>
+    </ul>
+    <div class="highlight-box green">
+      <p>For a 2-variable program with boundary 2x + 3y = 12:<br>
+      ON-point: (3, 2) [2·3 + 3·2 = 12 ✓]<br>
+      OFF-point 1: (3+δ, 2) — perturb x<br>
+      OFF-point 2: (3, 2+δ) — perturb y</p>
+    </div>
+
+    <h4>Closure Testing</h4>
+    <p>A critical part of domain-interface testing is verifying <em>which domain owns the boundary point</em>:</p>
+    <ul>
+      <li>If the boundary should be <strong>closed</strong> (belongs to Domain A, specified by ≤): the ON-point should behave like Domain A</li>
+      <li>If the boundary should be <strong>open</strong> (not in Domain A, specified by &lt;): the ON-point should behave like Domain B</li>
+    </ul>
+    <p>A closure bug is when the boundary is at the right position but with the wrong operator:</p>
+    <pre><span class="cm">// Specification: x &lt;= 10 → Domain A, x &gt; 10 → Domain B</span>
+<span class="kw">if</span>(x <span class="bad">&lt;</span> 10)    <span class="cm">// BUG: should be &lt;= 10</span>
+  domainA()
+<span class="kw">else</span>
+  domainB()
+<span class="cm">// x=10 goes to domainB but should go to domainA!</span></pre>
+
+    <h4>Why Interface Testing Is Critical</h4>
+    <p>The most common implementation errors are boundary shifts and closure bugs. Random testing is unlikely to hit exactly x=10 out of the entire integer range. But interface testing deliberately tests x=10 (ON-point) — making these bugs visible.</p>
+  </div>
+</div>
+
+<!-- Q7b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">7(b)</span>
+    <h3>Equal-Span Range/Domain Compatibility Bugs — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box green">
+      <p><strong>Core idea:</strong> When a value produced by one part of the code is passed to another, the producing domain and consuming domain must be compatible. Mismatches cause subtle, hard-to-find bugs.</p>
+    </div>
+
+    <h4>What is Domain Compatibility?</h4>
+    <p>If module A produces a value x and passes it to module B, the output domain of A must be a <em>subset</em> of the input domain expected by B. If A can produce values that B doesn't accept, that's a compatibility bug.</p>
+
+    <h4>Equal-Span Concept</h4>
+    <p>Two ranges have <em>equal span</em> if they have the same width (max − min) but potentially different starting positions, closures, or directions. Common equal-span bugs:</p>
+
+    <table class="styled-table">
+      <tr><th>Bug Type</th><th>Example</th><th>Effect</th></tr>
+      <tr><td>Shifted span</td><td>Producer: [0,99]; Consumer expects [1,100]</td><td>Value 0 rejected; value 100 never produced</td></tr>
+      <tr><td>Extended span</td><td>Producer: [0,200]; Consumer expects [0,100]</td><td>Values 101–200 overflow consumer's handling</td></tr>
+      <tr><td>Closure mismatch</td><td>Producer: [0,100] closed; Consumer: (0,100) open</td><td>Values 0 and 100 cause consumer error</td></tr>
+      <tr><td>Reversed span</td><td>Producer uses ascending index; Consumer expects descending</td><td>Data is in wrong order throughout</td></tr>
+    </table>
+
+    <h4>Worked Example — Closure Mismatch</h4>
+    <pre><span class="cm">// Specification says grades are 0–100 (inclusive)</span>
+<span class="cm">// Producer (Grade Calculator):</span>
+<span class="kw">int</span> grade = computeScore();  <span class="cm">// can return exactly 0 or exactly 100</span>
+
+<span class="cm">// Consumer (Grade Classifier):</span>
+<span class="kw">if</span>(grade <span class="bad">&gt;</span> 0 &amp;&amp; grade <span class="bad">&lt;</span> 100) {  <span class="cm">// BUG: both boundaries are open!</span>
+  classify(grade);
+}
+<span class="cm">// Grades of exactly 0 or 100 fall through to no handler!</span></pre>
+
+    <h4>Detection Strategy</h4>
+    <ol class="steps">
+      <li>For each interface where a value is passed between modules, extract the producer's output domain and consumer's input domain</li>
+      <li>Check for span mismatches: is producer's domain a subset of consumer's expected domain?</li>
+      <li>Test the <strong>minimum and maximum of the producer's domain</strong> as inputs to the consumer — these are the most likely failure points</li>
+      <li>Test values one above and one below these extremes to verify error handling</li>
+    </ol>
+
+    <h4>Equal-Span Test Points</h4>
+    <p>For producer range [pMin, pMax] and consumer expected range [cMin, cMax]:</p>
+    <ul>
+      <li>Test with <strong>pMin</strong> — does consumer accept it? Does it equal cMin?</li>
+      <li>Test with <strong>pMax</strong> — does consumer accept it? Does it equal cMax?</li>
+      <li>Test with <strong>pMin − 1</strong> and <strong>pMax + 1</strong> — should be impossible but verifies producer bounds</li>
+      <li>Test with <strong>cMin</strong> and <strong>cMax</strong> — verify consumer handles its own boundaries correctly</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ====================== UNIT IV ====================== -->
+<div id="unit4" class="unit-header u4">
+  <div class="unit-num">Unit IV</div>
+  <h2>Graph Reduction, Regular Expressions &amp; Logic Testing</h2>
+</div>
+
+<!-- Q8a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">8(a)</span>
+    <h3>Node-by-Node Reduction / Reduction Procedure Algorithm — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box purple">
+      <p><strong>Core idea:</strong> Systematically remove nodes from the CFG one at a time, merging their path information onto the remaining edges. The final result is a regular expression describing all execution paths, which can be scanned for anomalies.</p>
+    </div>
+
+    <h4>Why This Algorithm Exists</h4>
+    <p>Manual path inspection is infeasible for large programs. The reduction algorithm converts the graph into algebra (regular expressions) that can be automatically scanned for data flow anomaly patterns.</p>
+
+    <h4>The Regular Expression Alphabet</h4>
+    <p>For variable analysis, edge labels use: <span class="keyterm">d</span> (define), <span class="keyterm">u</span> (use), <span class="keyterm">k</span> (kill), <span class="keyterm">e</span> (neither — empty)</p>
+
+    <h4>Three Core Reduction Rules</h4>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Rule 1: Series (concatenation) -->
+        <text x="160" y="26" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#6c3483">Rule 1: Series (Concatenation)</text>
+        <circle cx="70" cy="80" r="20" fill="#f4eaff" stroke="#6c3483" stroke-width="1.5"/>
+        <text x="70" y="85" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">A</text>
+        <line x1="90" y1="80" x2="128" y2="80" stroke="#6c3483" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <text x="113" y="72" font-family="IBM Plex Mono" font-size="9" fill="#6c3483">X</text>
+        <circle cx="150" cy="80" r="20" fill="#f4eaff" stroke="#6c3483" stroke-width="1.5"/>
+        <text x="150" y="85" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">B</text>
+        <line x1="170" y1="80" x2="208" y2="80" stroke="#6c3483" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <text x="193" y="72" font-family="IBM Plex Mono" font-size="9" fill="#6c3483">Y</text>
+        <circle cx="230" cy="80" r="20" fill="#f4eaff" stroke="#6c3483" stroke-width="1.5"/>
+        <text x="230" y="85" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">C</text>
+        <text x="155" y="120" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">→ Remove B → label A→C becomes X·Y</text>
+
+        <!-- Rule 2: Parallel (union) -->
+        <text x="160" y="160" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#6c3483">Rule 2: Parallel (Union)</text>
+        <circle cx="70" cy="205" r="20" fill="#f4eaff" stroke="#6c3483" stroke-width="1.5"/>
+        <text x="70" y="210" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">A</text>
+        <path d="M88 198 Q130 178 172 198" fill="none" stroke="#6c3483" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <text x="130" y="183" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6c3483">X</text>
+        <path d="M88 212 Q130 232 172 212" fill="none" stroke="#6c3483" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <text x="130" y="237" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#6c3483">Y</text>
+        <circle cx="195" cy="205" r="20" fill="#f4eaff" stroke="#6c3483" stroke-width="1.5"/>
+        <text x="195" y="210" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">B</text>
+        <text x="130" y="270" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">→ Merge: label A→B becomes X|Y</text>
+
+        <!-- Rule 3: Loop (Kleene star) -->
+        <text x="490" y="26" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#6c3483">Rule 3: Self-loop (Kleene star)</text>
+        <circle cx="490" cy="80" r="25" fill="#f4eaff" stroke="#6c3483" stroke-width="1.5"/>
+        <text x="490" y="85" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">A</text>
+        <path d="M480 55 Q450 20 510 20 Q560 20 505 55" fill="none" stroke="#6c3483" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <text x="505" y="18" font-family="IBM Plex Mono" font-size="9" fill="#6c3483">L</text>
+        <text x="490" y="140" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">→ Node A gets annotation L*</text>
+        <text x="490" y="158" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">(zero or more repetitions)</text>
+      </svg>
+      <div class="diagram-label">Three reduction rules: concatenation, union, Kleene star</div>
+    </div>
+
+    <h4>Complete Algorithm Steps</h4>
+    <ol class="steps">
+      <li><strong>Annotate edges:</strong> Label each edge with the d/u/k events occurring on that edge for the variable being analyzed</li>
+      <li><strong>Handle self-loops:</strong> For any node N with a self-loop labeled L, replace it with label L* (Kleene star) on the node itself</li>
+      <li><strong>Remove interior nodes one by one:</strong> For each interior node B between A and C with incoming label X and outgoing label Y: remove B and create edge A→C with label X·Y (concatenation)</li>
+      <li><strong>Merge parallel edges:</strong> If multiple edges connect the same pair of nodes with labels X and Y, replace with a single edge labeled X|Y (union)</li>
+      <li><strong>Repeat until only start and end nodes remain:</strong> The label on the final edge is the regular expression for all program paths</li>
+      <li><strong>Scan for anomaly patterns:</strong> Check the regular expression for forbidden substrings: dd, ur, ku, du</li>
+    </ol>
+
+    <h4>Example Trace</h4>
+    <pre><span class="cm">// Program for variable x:</span>
+<span class="cm">// Node 1: x=0 → d(x)</span>
+<span class="cm">// Node 2: if(x>5) → u(x) [decision]</span>
+<span class="cm">// Node 3 (true): y=x+1 → u(x)</span>
+<span class="cm">// Node 4 (false): y=0 → (no x event)</span>
+<span class="cm">// Node 5: return y → (no x event)</span>
+
+<span class="cm">// Edge labels for x:</span>
+<span class="cm">// 1→2: d, 2→3: u, 2→4: e, 3→5: u, 4→5: e</span>
+
+<span class="cm">// Reduce: remove node 3 → 2→5 gets label u·u</span>
+<span class="cm">// Reduce: remove node 4 → 2→5 gets label e (parallel with u·u → u·u|e)</span>
+<span class="cm">// Reduce: remove node 2 → 1→5 gets label d·(u·u|e)</span>
+
+<span class="cm">// Final expression: d·(u·u|e)</span>
+<span class="cm">// Scan: d→u valid ✓, no dd, no ur, no ku anomaly</span></pre>
+  </div>
+</div>
+
+<!-- Q8b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">8(b)</span>
+    <h3>Regular Expressions &amp; Flow Anomaly Detection — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box purple">
+      <p><strong>Core idea:</strong> A program's execution paths can be expressed as a regular language. Anomalies are specific substrings (patterns) in that language. A finite automaton scans the regular expression to detect them.</p>
+    </div>
+
+    <h4>Regular Expression Operators for Paths</h4>
+    <table class="styled-table">
+      <tr><th>Operator</th><th>Meaning</th><th>In program</th></tr>
+      <tr><td>A·B (concatenation)</td><td>A followed by B</td><td>Sequential statements</td></tr>
+      <tr><td>A|B (union/alternation)</td><td>A or B</td><td>If-else branches</td></tr>
+      <tr><td>A* (Kleene star)</td><td>A repeated 0 or more times</td><td>Loop body</td></tr>
+      <tr><td>A+ (Kleene plus)</td><td>A repeated 1 or more times</td><td>Do-while body</td></tr>
+    </table>
+
+    <h4>Building the Path Expression — Example</h4>
+    <pre><span class="kw">int</span> compute(<span class="kw">int</span> x) {
+  <span class="kw">int</span> y;                    <span class="cm">// y: (no event yet — undefined)</span>
+  <span class="kw">if</span>(x &gt; 0)
+    y = x * 2;              <span class="cm">// d(y)</span>
+  <span class="kw">else</span>
+    y = -x;                 <span class="cm">// d(y)</span>
+  <span class="kw">return</span> y;                <span class="cm">// u(y)</span>
+}
+
+<span class="cm">// Path expression for y: (d|d)·u = d·u</span>
+<span class="cm">// Both branches define y → d. Then return uses y → u.</span>
+<span class="cm">// No anomaly! ✓</span></pre>
+
+    <h4>Bad Example — Anomaly Detected</h4>
+    <pre><span class="kw">int</span> broken(<span class="kw">int</span> x) {
+  <span class="kw">int</span> y;
+  <span class="kw">if</span>(x &gt; 0)
+    y = x * 2;              <span class="cm">// d(y) only in true branch</span>
+  <span class="kw">return</span> y;                <span class="cm">// u(y) — but false path never defines y!</span>
+}
+
+<span class="cm">// Path expression for y: (d|e)·u</span>
+<span class="cm">// True path: d·u ✓</span>
+<span class="cm">// False path: e·u = u without prior d → UR ANOMALY! ✗</span></pre>
+
+    <h4>Anomaly Detection Automaton</h4>
+    <p>Build a finite state machine to scan path expressions for anomaly patterns:</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- States -->
+        <!-- Undefined state -->
+        <circle cx="100" cy="90" r="35" fill="#E6F1FB" stroke="#1a5276" stroke-width="1.5"/>
+        <text x="100" y="87" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#1a5276">UNDEF</text>
+        <text x="100" y="101" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">(start)</text>
+        <!-- Defined state -->
+        <circle cx="300" cy="90" r="35" fill="#E1F5EE" stroke="#117a65" stroke-width="1.5"/>
+        <text x="300" y="94" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#117a65">DEFINED</text>
+        <!-- Error state -->
+        <circle cx="520" cy="90" r="35" fill="#fff0f0" stroke="#c0392b" stroke-width="2"/>
+        <text x="520" y="87" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#c0392b">ERROR</text>
+        <text x="520" y="101" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#c0392b">(anomaly!)</text>
+        <!-- Transitions -->
+        <!-- UNDEF → DEFINED on d -->
+        <path d="M133 78 L265 78" fill="none" stroke="#117a65" stroke-width="1.5" marker-end="url(#arr5)"/>
+        <text x="199" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#117a65">d (define)</text>
+        <!-- UNDEF → ERROR on u -->
+        <path d="M128 108 Q200 155 483 108" fill="none" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arr5)" stroke-dasharray="5 3"/>
+        <text x="310" y="152" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#c0392b">u (use without define → UR anomaly!)</text>
+        <!-- DEFINED → DEFINED on u (self-loop) -->
+        <path d="M290 55 Q300 25 310 55" fill="none" stroke="#117a65" stroke-width="1.5" marker-end="url(#arr5)"/>
+        <text x="300" y="22" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#117a65">u ✓</text>
+        <!-- DEFINED → DEFINED on d (dd anomaly) -->
+        <path d="M268 78 L135 78" fill="none" stroke="#b7860b" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr5)" opacity="0.7"/>
+        <text x="199" y="92" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#b7860b">d (dd: warn)</text>
+        <!-- DEFINED → UNDEF on k -->
+        <path d="M275 100 L133 100" fill="none" stroke="#5d6475" stroke-width="1.5" marker-end="url(#arr5)"/>
+        <text x="204" y="116" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">k (kill)</text>
+      </svg>
+      <div class="diagram-label">Finite automaton for detecting UR anomaly (use before define)</div>
+    </div>
+
+    <h4>Anomaly Pattern Summary</h4>
+    <table class="styled-table">
+      <tr><th>Pattern</th><th>Anomaly</th><th>Severity</th></tr>
+      <tr><td><strong>ur</strong> — first event is u</td><td>Use before define</td><td>Critical (crash/wrong output)</td></tr>
+      <tr><td><strong>dd</strong> — define twice</td><td>Double define, wasted assign</td><td>Medium (logic error)</td></tr>
+      <tr><td><strong>du</strong> — define then end</td><td>Dead code assignment</td><td>Low (waste/hint)</td></tr>
+      <tr><td><strong>ku</strong> — kill then use</td><td>Use after free</td><td>Critical (security/crash)</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="or-divider">— OR —</div>
+
+<!-- Q9a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">9(a)</span>
+    <h3>KV Chart Minimization: F(a,b,c,d)=Σm(4,5,6,7,8,12,13)+d(1,15) — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box purple">
+      <p><strong>Core idea:</strong> A KV (Karnaugh-Veitch) chart is a visual tool to minimize Boolean expressions by grouping adjacent 1s. Groups of powers of 2 (1, 2, 4, 8) allow elimination of variables.</p>
+    </div>
+
+    <h4>KV Chart Rules — Quick Recap</h4>
+    <ul>
+      <li>Adjacent cells differ by exactly <strong>one variable</strong> (Gray code ordering)</li>
+      <li>Group 1s in <strong>powers of 2</strong>: groups of 1, 2, 4, 8 cells</li>
+      <li><strong>Larger groups eliminate more variables</strong> — always prefer biggest groups</li>
+      <li><strong>Don't-care (X/DC)</strong> cells can be used as 1s or 0s — use them as 1s if it helps form a larger group</li>
+      <li>Every minterm must be covered by at least one group</li>
+    </ul>
+
+    <h4>Step 1 — Fill the KV Map</h4>
+    <p>Standard 4-variable KV map layout (rows = ab, columns = cd, Gray code order):</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grid -->
+        <rect x="80" y="60" width="520" height="200" fill="none" stroke="#1a1a2e" stroke-width="1.5"/>
+        <!-- Column dividers -->
+        <line x1="210" y1="60" x2="210" y2="260" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="340" y1="60" x2="340" y2="260" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="470" y1="60" x2="470" y2="260" stroke="#1a1a2e" stroke-width="1"/>
+        <!-- Row dividers -->
+        <line x1="80" y1="110" x2="600" y2="110" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="80" y1="160" x2="600" y2="160" stroke="#1a1a2e" stroke-width="1"/>
+        <line x1="80" y1="210" x2="600" y2="210" stroke="#1a1a2e" stroke-width="1"/>
+        <!-- Column headers (cd) -->
+        <text x="145" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#5d6475">cd=00</text>
+        <text x="275" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#5d6475">cd=01</text>
+        <text x="405" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#5d6475">cd=11</text>
+        <text x="535" y="48" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#5d6475">cd=10</text>
+        <!-- Row headers (ab) -->
+        <text x="40" y="92" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#5d6475">ab=00</text>
+        <text x="40" y="142" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#5d6475">ab=01</text>
+        <text x="40" y="192" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#5d6475">ab=11</text>
+        <text x="40" y="242" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#5d6475">ab=10</text>
+        <!-- Cell values + minterm numbers -->
+        <!-- Row ab=00: minterms 0,1,3,2 -->
+        <text x="145" y="87" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m0</text>
+        <text x="145" y="100" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#1a1a2e">0</text>
+        <text x="275" y="87" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m1</text>
+        <text x="275" y="100" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#b7860b">DC</text>
+        <text x="405" y="87" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m3</text>
+        <text x="405" y="100" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#1a1a2e">0</text>
+        <text x="535" y="87" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m2</text>
+        <text x="535" y="100" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#1a1a2e">0</text>
+        <!-- Row ab=01: minterms 4,5,7,6 -->
+        <text x="145" y="127" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m4</text>
+        <text x="145" y="150" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#117a65">1</text>
+        <text x="275" y="127" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m5</text>
+        <text x="275" y="150" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#117a65">1</text>
+        <text x="405" y="127" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m7</text>
+        <text x="405" y="150" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#117a65">1</text>
+        <text x="535" y="127" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m6</text>
+        <text x="535" y="150" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#117a65">1</text>
+        <!-- Row ab=11: minterms 12,13,15,14 -->
+        <text x="145" y="177" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m12</text>
+        <text x="145" y="200" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#117a65">1</text>
+        <text x="275" y="177" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m13</text>
+        <text x="275" y="200" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#117a65">1</text>
+        <text x="405" y="177" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m15</text>
+        <text x="405" y="200" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#b7860b">DC</text>
+        <text x="535" y="177" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m14</text>
+        <text x="535" y="200" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#1a1a2e">0</text>
+        <!-- Row ab=10: minterms 8,9,11,10 -->
+        <text x="145" y="227" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m8</text>
+        <text x="145" y="250" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#117a65">1</text>
+        <text x="275" y="227" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m9</text>
+        <text x="275" y="250" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#1a1a2e">0</text>
+        <text x="405" y="227" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m11</text>
+        <text x="405" y="250" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#1a1a2e">0</text>
+        <text x="535" y="227" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#888">m10</text>
+        <text x="535" y="250" text-anchor="middle" font-family="IBM Plex Mono" font-size="14" fill="#1a1a2e">0</text>
+        <!-- Group 1: {4,5,6,7} - entire row ab=01 -->
+        <rect x="83" y="113" width="514" height="45" rx="6" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="0"/>
+        <!-- Group 2: {12,13} - top-left of ab=11 row -->
+        <rect x="83" y="163" width="255" height="45" rx="6" fill="none" stroke="#1a5276" stroke-width="2" stroke-dasharray="5 3"/>
+        <!-- Group 3: {8,12} - ab=11,10 in cd=00 column -->
+        <rect x="83" y="163" width="125" height="95" rx="6" fill="none" stroke="#117a65" stroke-width="2" stroke-dasharray="8 4"/>
+      </svg>
+      <div class="diagram-label">KV Map with three groupings: red=a'b (4,5,6,7), blue=abc' (12,13), green=ac'd' (8,12)</div>
+    </div>
+
+    <h4>Step 2 — Identify Groups</h4>
+    <table class="styled-table">
+      <tr><th>Group</th><th>Cells</th><th>Fixed variables</th><th>Simplified term</th></tr>
+      <tr><td>Red (4 cells)</td><td>m4, m5, m6, m7 (entire row ab=01)</td><td>a=0, b=1; c,d vary</td><td><strong>a'b</strong></td></tr>
+      <tr><td>Blue (2 cells)</td><td>m12, m13 (ab=11, cd=00 and 01)</td><td>a=1, b=1, c=0; d varies</td><td><strong>abc'</strong></td></tr>
+      <tr><td>Green (2 cells)</td><td>m8, m12 (cd=00, ab=10 and 11)</td><td>a=1, c=0, d=0; b varies</td><td><strong>ac'd'</strong></td></tr>
+    </table>
+    <p><em>Note: DC at m1 and m15 not needed to form better groups, so treated as 0 here.</em></p>
+
+    <h4>Step 3 — Final Minimized Expression</h4>
+    <div style="text-align:center; margin: 16px 0;">
+      <span class="formula">F(a,b,c,d) = a'b + abc' + ac'd'</span>
+    </div>
+    <p><strong>Verification:</strong> a'b covers {4,5,6,7} ✓ | abc' covers {12,13} ✓ | ac'd' covers {8,12} ✓ — All 7 required minterms are covered.</p>
+  </div>
+</div>
+
+<!-- Q9b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">9(b)</span>
+    <h3>Logic-Based Testing — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box purple">
+      <p><strong>Core idea:</strong> Every condition and decision in a program is a Boolean expression. Logic-based testing designs tests to thoroughly exercise all logical clauses so no clause is "hidden" by short-circuit evaluation.</p>
+    </div>
+
+    <h4>Terminology</h4>
+    <ul>
+      <li><strong>Clause</strong>: An atomic Boolean condition, e.g., <span class="keyterm">x &gt; 5</span>, <span class="keyterm">y == null</span></li>
+      <li><strong>Predicate</strong>: A compound Boolean expression made of clauses, e.g., <span class="keyterm">(x &gt; 5) AND (y &lt; 10)</span></li>
+      <li><strong>Major clause</strong>: A clause c is major for predicate p if changing c's value changes p's value (c controls p)</li>
+    </ul>
+
+    <h4>Coverage Criteria (Weakest → Strongest)</h4>
+
+    <h5>1. Predicate Coverage (PC)</h5>
+    <p>Each predicate must be true and false at least once. Equivalent to branch coverage. Weakest — misses individual clause bugs.</p>
+
+    <h5>2. Clause Coverage (CC)</h5>
+    <p>Each individual clause must be true and false at least once. Stronger than PC but may miss interactions.</p>
+
+    <h5>3. Combinatorial Coverage (CoC)</h5>
+    <p>All 2^n combinations of n clauses. Complete but exponential — impractical for n &gt; 4.</p>
+
+    <h5>4. MCDC — Modified Condition/Decision Coverage</h5>
+    <p>The gold standard (used in FAA aviation DO-178B standard):</p>
+    <ul>
+      <li>Each clause is true and false at least once</li>
+      <li>Each clause must <em>independently</em> affect the predicate outcome at least once (change the predicate result by itself)</li>
+      <li>Each predicate is true and false at least once</li>
+    </ul>
+
+    <h4>MCDC Example</h4>
+    <p>Predicate: <span class="keyterm">p = (A AND B) OR C</span></p>
+    <table class="styled-table">
+      <tr><th>Test</th><th>A</th><th>B</th><th>C</th><th>A AND B</th><th>p</th><th>Shows</th></tr>
+      <tr><td>T1</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>A matters (compare T2)</td></tr>
+      <tr><td>T2</td><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td><td>A controls p (T↔F)</td></tr>
+      <tr><td>T3</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td><td>B controls p (compare T1)</td></tr>
+      <tr><td>T4</td><td>F</td><td>F</td><td>T</td><td>F</td><td>T</td><td>C controls p</td></tr>
+      <tr><td>T5</td><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>p=false case</td></tr>
+    </table>
+    <p>5 tests for 3 clauses — much better than 2³=8 for full combinatorial coverage.</p>
+
+    <h4>Short-Circuit Evaluation Problem</h4>
+    <pre><span class="kw">if</span>(x != null &amp;&amp; x.value &gt; 5) {  <span class="cm">// short-circuit AND</span>
+  process(x);
+}
+<span class="cm">// If x==null, second clause is never evaluated!</span>
+<span class="cm">// Clause Coverage requires testing x.value &gt; 5 both true and false</span>
+<span class="cm">// → Need test case where x != null AND x.value &lt;= 5</span></pre>
+    <div class="highlight-box purple">
+      <p>Logic-based testing specifically addresses this by requiring each clause to independently determine the predicate outcome — forcing tests that don't rely on short-circuit skipping.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== UNIT V ====================== -->
+<div id="unit5" class="unit-header u5">
+  <div class="unit-num">Unit V</div>
+  <h2>Relations, Graph Matrices &amp; Testing Tools</h2>
+</div>
+
+<!-- Q10a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">10(a)</span>
+    <h3>Properties of Relations — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box gold">
+      <p><strong>Core idea:</strong> Relations model connections between program elements — states, nodes, test cases. Understanding their mathematical properties enables formal reasoning about test coverage and program structure.</p>
+    </div>
+
+    <h4>Definition</h4>
+    <p>A <strong>relation</strong> R on set S is a subset of S × S. We write xRy if (x, y) ∈ R (x is related to y).</p>
+
+    <h4>The Seven Key Properties</h4>
+
+    <table class="styled-table">
+      <tr><th>Property</th><th>Mathematical Definition</th><th>Testing Application</th></tr>
+      <tr>
+        <td><strong>Reflexive</strong></td>
+        <td>∀x: xRx</td>
+        <td>Every node can reach itself. Used in reachability: a node is always reachable from itself.</td>
+      </tr>
+      <tr>
+        <td><strong>Irreflexive</strong></td>
+        <td>∀x: NOT xRx</td>
+        <td>Strict dominance — a node doesn't strictly dominate itself.</td>
+      </tr>
+      <tr>
+        <td><strong>Symmetric</strong></td>
+        <td>xRy → yRx</td>
+        <td>Bidirectional reachability — if A→B exists, B→A also exists. Indicates a strongly connected component.</td>
+      </tr>
+      <tr>
+        <td><strong>Antisymmetric</strong></td>
+        <td>xRy ∧ yRx → x=y</td>
+        <td>Used in partial orders (test case precedence). If A must run before B AND B must run before A, they are the same test.</td>
+      </tr>
+      <tr>
+        <td><strong>Asymmetric</strong></td>
+        <td>xRy → NOT yRx</td>
+        <td>Strict dependency — A requires B, but B doesn't require A.</td>
+      </tr>
+      <tr>
+        <td><strong>Transitive</strong></td>
+        <td>xRy ∧ yRz → xRz</td>
+        <td>Reachability in CFG — if A→B and B→C, then A→C. Foundation of transitive closure computation.</td>
+      </tr>
+      <tr>
+        <td><strong>Total</strong></td>
+        <td>∀x,y: xRy OR yRx</td>
+        <td>Total order over test cases — every pair of tests has a defined ordering.</td>
+      </tr>
+    </table>
+
+    <h4>Equivalence Relations in Testing</h4>
+    <p>An <strong>equivalence relation</strong> is reflexive + symmetric + transitive. It partitions a set into equivalence classes — exactly what Equivalence Class Testing uses!</p>
+    <pre><span class="cm">// Equivalence relation on integers for range [18, 60]:</span>
+<span class="cm">// xRy iff (x and y are in the same domain)</span>
+<span class="cm">// Classes: {integers < 18}, {18..60}, {integers > 60}</span>
+<span class="cm">// Reflexive: x and x always in same class ✓</span>
+<span class="cm">// Symmetric: if x,y same class then y,x same class ✓</span>
+<span class="cm">// Transitive: if x~y and y~z → x,z in same class ✓</span></pre>
+
+    <h4>Dominance Relation in CFG</h4>
+    <p>Node A <em>dominates</em> node B if every path from START to B passes through A. This is a partial order (reflexive, antisymmetric, transitive). Used in:</p>
+    <ul>
+      <li>Identifying loop headers (they dominate all loop body nodes)</li>
+      <li>Compiler optimizations</li>
+      <li>Slice computation (backward dominance = post-dominance)</li>
+    </ul>
+
+    <div class="highlight-box gold">
+      <p><strong>Exam tip:</strong> For each property, know the formal definition, a simple example (like ≤ on integers), and one testing application.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q10b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num">10(b)</span>
+    <h3>Matrix Operations Used in Tool Building — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box gold">
+      <p><strong>Core idea:</strong> A program's CFG is represented as a matrix. Matrix algebra operations — multiplication, transitive closure, path expressions — form the computational backbone of all static analysis and testing tools.</p>
+    </div>
+
+    <h4>Adjacency Matrix</h4>
+    <p>For an N-node CFG: M[i][j] = 1 if edge i→j exists, else 0.</p>
+    <pre><span class="cm">// CFG: 1→2, 1→3, 2→4, 3→4</span>
+<span class="cm">// 4-node adjacency matrix:</span>
+M =  [ 0  1  1  0 ]   <span class="cm">// node 1: goes to 2 and 3</span>
+     [ 0  0  0  1 ]   <span class="cm">// node 2: goes to 4</span>
+     [ 0  0  0  1 ]   <span class="cm">// node 3: goes to 4</span>
+     [ 0  0  0  0 ]   <span class="cm">// node 4: end node</span></pre>
+
+    <h4>Boolean Matrix Multiplication</h4>
+    <p>M²[i][j] = 1 if there is a path of exactly 2 hops from i to j:</p>
+    <div class="formula">M²[i][j] = ∨ₖ (M[i][k] ∧ M[k][j])</div>
+    <p>M^n[i][j] = 1 if there is a path of exactly n hops from i to j.</p>
+
+    <h4>Transitive Closure — Reachability Matrix</h4>
+    <p>The transitive closure M* = M + M² + M³ + ... tells whether j is reachable from i in <em>any</em> number of steps.</p>
+    <p><strong>Warshall's Algorithm</strong> computes M* efficiently in O(N³):</p>
+    <pre><span class="kw">for</span>(k = 1 to N):
+  <span class="kw">for</span>(i = 1 to N):
+    <span class="kw">for</span>(j = 1 to N):
+      R[i][j] = R[i][j] OR (R[i][k] AND R[k][j])
+<span class="cm">// After this loop, R[i][j]=1 iff j is reachable from i</span></pre>
+
+    <h4>Tool Building Applications</h4>
+    <table class="styled-table">
+      <tr><th>Tool Capability</th><th>Matrix Operation Used</th></tr>
+      <tr><td>Dead code detector</td><td>M*[start][node] = 0 → node unreachable</td></tr>
+      <tr><td>Cyclomatic complexity</td><td>V(G) = count of 1s in M (= E) − N + 2</td></tr>
+      <tr><td>Test path generator</td><td>Enumerate all simple paths from M* (start row to end column)</td></tr>
+      <tr><td>Dataflow anomaly detector</td><td>Annotate M entries with d/u/k; multiply with concatenation/union</td></tr>
+      <tr><td>Dominance tree builder</td><td>Intersection of path sets via matrix operations</td></tr>
+      <tr><td>Mutation test coverage</td><td>Compare M* before and after mutation — different matrix = mutation detectable</td></tr>
+    </table>
+
+    <h4>Path Expression Matrix</h4>
+    <p>Replace Boolean values with regular expressions. Multiply using concatenation (·) instead of AND, and union (|) instead of OR. The entry PE[start][end] is the regular expression for ALL paths between start and end:</p>
+    <pre><span class="cm">// Start at node 1, end at node 4</span>
+<span class="cm">// Paths: 1→2→4 and 1→3→4</span>
+<span class="cm">// PE[1][4] = "1→2→4" | "1→3→4"</span>
+<span class="cm">// Annotated with d/u/k events for variable x:</span>
+<span class="cm">// PE[1][4] = d·u | d·e = d·(u|e)</span>
+<span class="cm">// Scan: starts with d ✓, no ur, no dd anomaly</span></pre>
+  </div>
+</div>
+
+<div class="or-divider">— OR —</div>
+
+<!-- Q11a -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">11(a)</span>
+    <h3>Building Tools &amp; Testability Tips — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box gold">
+      <p><strong>Core idea:</strong> Good testing tools share common architecture (graph-based analysis). Testable software is designed with testing in mind — these are the "testability tips" that make the tester's job easier.</p>
+    </div>
+
+    <h4>Architecture of Testing Tools</h4>
+    <p>All effective testing tools follow the same 4-layer architecture:</p>
+    <ol class="steps">
+      <li><strong>Front-end (Parser):</strong> Parse source code into an Abstract Syntax Tree (AST)</li>
+      <li><strong>Analysis layer:</strong> Build CFG, call graph, data flow graph from AST</li>
+      <li><strong>Strategy layer:</strong> Apply coverage criteria (path selection, def-use pair extraction) to the graph</li>
+      <li><strong>Output layer:</strong> Generate test cases, coverage reports, or anomaly reports</li>
+    </ol>
+
+    <h4>Types of Testing Tools</h4>
+    <table class="styled-table">
+      <tr><th>Tool Type</th><th>What it does</th><th>Example</th></tr>
+      <tr><td>Static analyzer</td><td>Analyzes code without running it; finds anomalies, computes metrics</td><td>SonarQube, PMD, FindBugs</td></tr>
+      <tr><td>Coverage tool</td><td>Instruments code, runs tests, reports % coverage</td><td>JaCoCo, gcov, Istanbul</td></tr>
+      <tr><td>Test generator</td><td>Automatically creates test cases achieving required coverage</td><td>EvoSuite, Pex/IntelliTest</td></tr>
+      <tr><td>Mutation tester</td><td>Introduces small changes, checks if tests catch them</td><td>PITest, Stryker</td></tr>
+    </table>
+
+    <h4>Testability Tips</h4>
+    <p>Testability is the ease with which a software module can be tested. Good design choices dramatically reduce testing cost:</p>
+
+    <table class="styled-table">
+      <tr><th>Tip</th><th>Description</th><th>Poor Practice</th><th>Better Practice</th></tr>
+      <tr><td><strong>Observability</strong></td><td>Can you see what's happening inside?</td><td>Private fields with no access</td><td>Logging, test hooks, observable state</td></tr>
+      <tr><td><strong>Controllability</strong></td><td>Can you set the system to any state?</td><td>Global state that persists between tests</td><td>Dependency injection, clean state setup</td></tr>
+      <tr><td><strong>Decomposability</strong></td><td>Can you test parts independently?</td><td>God class with 5000 lines</td><td>Small, single-responsibility modules</td></tr>
+      <tr><td><strong>Simplicity</strong></td><td>Fewer paths = fewer tests needed</td><td>Deeply nested if-else chains</td><td>Flat, simplified predicates (use KV maps)</td></tr>
+      <tr><td><strong>Stability</strong></td><td>Same input → same output?</td><td>time-dependent or random behavior</td><td>Inject clock/random-seed for tests</td></tr>
+      <tr><td><strong>Isolation</strong></td><td>Tests don't depend on each other</td><td>Test 2 requires Test 1 to run first</td><td>Each test is fully self-contained</td></tr>
+    </table>
+
+    <div class="highlight-box gold">
+      <p><strong>Beizer's Testability Principle:</strong> The cost of testing is proportional to the cyclomatic complexity. Reducing V(G) by simplifying predicates directly reduces the number of required test cases.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q11b -->
+<div class="question-block">
+  <div class="question-header" onclick="toggle(this)">
+    <span class="q-num alt">11(b)</span>
+    <h3>Graph Matrices &amp; Their Applications — 5M</h3>
+    <span class="toggle-icon">+</span>
+  </div>
+  <div class="question-body">
+    <div class="highlight-box gold">
+      <p><strong>Core idea:</strong> Graph matrices are the algebraic representation of program graphs. Different matrix variants (adjacency, incidence, reachability, path expression) enable different kinds of automated test analysis.</p>
+    </div>
+
+    <h4>Types of Graph Matrices</h4>
+
+    <h5>1. Adjacency Matrix</h5>
+    <p>M[i][j] = 1 if direct edge from node i to node j. Most basic representation.</p>
+    <ul><li>Tells you direct connections only</li><li>Symmetric matrix = undirected graph</li></ul>
+
+    <h5>2. Incidence Matrix</h5>
+    <p>Rows = nodes, Columns = edges. M[i][e] = +1 if edge e leaves node i, −1 if it enters, 0 otherwise.</p>
+    <ul><li>More detailed than adjacency — explicitly names each edge</li><li>Used in flow analysis and circuit testing</li></ul>
+
+    <h5>3. Reachability / Transitive Closure Matrix</h5>
+    <p>M*[i][j] = 1 if node j is reachable from node i via any path (any length).</p>
+    <ul><li>Foundation for dead code detection and path analysis</li><li>Computed via Warshall's algorithm O(N³)</li></ul>
+
+    <h5>4. Path Expression Matrix</h5>
+    <p>PE[i][j] = regular expression describing all paths from node i to node j.</p>
+    <ul><li>Most powerful — captures all path information in algebraic form</li><li>Used for dataflow anomaly detection and test path generation</li></ul>
+
+    <h4>Worked Example — All Matrix Variants</h4>
+    <p>Program: 4 nodes, edges: 1→2, 1→3, 2→4, 3→4</p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <!-- Graph -->
+        <text x="60" y="22" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#5d6475">Graph</text>
+        <circle cx="60" cy="50" r="18" fill="#E6F1FB" stroke="#1a5276" stroke-width="1.5"/>
+        <text x="60" y="55" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#1a5276">1</text>
+        <circle cx="30" cy="120" r="18" fill="#f4eaff" stroke="#6c3483" stroke-width="1.5"/>
+        <text x="30" y="125" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">2</text>
+        <circle cx="90" cy="120" r="18" fill="#f4eaff" stroke="#6c3483" stroke-width="1.5"/>
+        <text x="90" y="125" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#6c3483">3</text>
+        <circle cx="60" cy="180" r="18" fill="#E1F5EE" stroke="#117a65" stroke-width="1.5"/>
+        <text x="60" y="185" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#117a65">4</text>
+        <line x1="47" y1="64" x2="37" y2="102" stroke="#888" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <line x1="73" y1="64" x2="83" y2="102" stroke="#888" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <line x1="35" y1="138" x2="52" y2="162" stroke="#888" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <line x1="85" y1="138" x2="68" y2="162" stroke="#888" stroke-width="1.5" marker-end="url(#arr6)"/>
+
+        <!-- Adjacency matrix -->
+        <text x="220" y="22" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#5d6475">Adjacency M</text>
+        <text x="185" y="45" font-family="IBM Plex Mono" font-size="9" fill="#5d6475"> 1  2  3  4</text>
+        <text x="172" y="65" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">1[</text>
+        <text x="185" y="65" font-family="IBM Plex Mono" font-size="11" fill="#1a1a2e">0  </text>
+        <text x="205" y="65" font-family="IBM Plex Mono" font-size="11" fill="#1a5276">1  </text>
+        <text x="225" y="65" font-family="IBM Plex Mono" font-size="11" fill="#1a5276">1  </text>
+        <text x="245" y="65" font-family="IBM Plex Mono" font-size="11" fill="#1a1a2e">0</text>
+        <text x="262" y="65" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">]</text>
+        <text x="172" y="85" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">2[</text>
+        <text x="185" y="85" font-family="IBM Plex Mono" font-size="11" fill="#1a1a2e">0  0  0  </text>
+        <text x="245" y="85" font-family="IBM Plex Mono" font-size="11" fill="#1a5276">1</text>
+        <text x="262" y="85" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">]</text>
+        <text x="172" y="105" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">3[</text>
+        <text x="185" y="105" font-family="IBM Plex Mono" font-size="11" fill="#1a1a2e">0  0  0  </text>
+        <text x="245" y="105" font-family="IBM Plex Mono" font-size="11" fill="#1a5276">1</text>
+        <text x="262" y="105" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">]</text>
+        <text x="172" y="125" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">4[</text>
+        <text x="185" y="125" font-family="IBM Plex Mono" font-size="11" fill="#1a1a2e">0  0  0  0</text>
+        <text x="262" y="125" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">]</text>
+
+        <!-- Reachability matrix M* -->
+        <text x="440" y="22" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#5d6475">Reachability M*</text>
+        <text x="405" y="45" font-family="IBM Plex Mono" font-size="9" fill="#5d6475"> 1  2  3  4</text>
+        <text x="392" y="65" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">1[</text>
+        <text x="405" y="65" font-family="IBM Plex Mono" font-size="11" fill="#117a65">1  1  1  1</text>
+        <text x="480" y="65" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">]</text>
+        <text x="392" y="85" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">2[</text>
+        <text x="405" y="85" font-family="IBM Plex Mono" font-size="11" fill="#1a1a2e">0  </text>
+        <text x="425" y="85" font-family="IBM Plex Mono" font-size="11" fill="#117a65">1  </text>
+        <text x="445" y="85" font-family="IBM Plex Mono" font-size="11" fill="#1a1a2e">0  </text>
+        <text x="465" y="85" font-family="IBM Plex Mono" font-size="11" fill="#117a65">1</text>
+        <text x="480" y="85" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">]</text>
+        <text x="392" y="105" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">3[</text>
+        <text x="405" y="105" font-family="IBM Plex Mono" font-size="11" fill="#1a1a2e">0  0  </text>
+        <text x="445" y="105" font-family="IBM Plex Mono" font-size="11" fill="#117a65">1  1</text>
+        <text x="480" y="105" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">]</text>
+        <text x="392" y="125" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">4[</text>
+        <text x="405" y="125" font-family="IBM Plex Mono" font-size="11" fill="#1a1a2e">0  0  0  </text>
+        <text x="465" y="125" font-family="IBM Plex Mono" font-size="11" fill="#117a65">1</text>
+        <text x="480" y="125" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">]</text>
+        <text x="440" y="160" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#117a65">Node 1 can reach ALL nodes</text>
+        <text x="440" y="175" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="#5d6475">(no dead code)</text>
+      </svg>
+      <div class="diagram-label">Adjacency matrix vs Reachability matrix — green values show reachable pairs</div>
+    </div>
+
+    <h4>Six Key Applications</h4>
+    <ol>
+      <li><strong>Dead code detection</strong> — Any node with M*[start][node] = 0 is unreachable (dead code)</li>
+      <li><strong>Cyclomatic complexity</strong> — Count edges in M (non-zero entries) and apply V(G) = E−N+2</li>
+      <li><strong>Test path generation</strong> — Enumerate simple paths from M* for path-coverage test cases</li>
+      <li><strong>Dataflow analysis</strong> — Annotate matrix with d/u/k; multiply to propagate variable states</li>
+      <li><strong>Dominator computation</strong> — Intersection of path sets via matrix operations → builds dominator tree</li>
+      <li><strong>Mutation analysis</strong> — Compare M* before and after mutation; different matrix means tests can catch the mutation</li>
+    </ol>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<button class="print-hint" onclick="window.print()">⎙ Print / Save PDF</button>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+}
+// Open all on load for quick scan
+window.addEventListener('load', () => {
+  document.querySelectorAll('.question-header').forEach(h => {
+    h.classList.add('open');
+    h.nextElementSibling.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
